@@ -1,0 +1,47 @@
+name: Garage
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    BASE_ID: com.example.GarageFamily
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_ENTITLEMENTS: Shared/Garage.entitlements
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: "0.5"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Garage:
+    type: application
+    platform: iOS
+    sources: [Phone/App.swift, Shared/Snapshot.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_ID)
+    info:
+      path: Phone/Info.plist
+      properties:
+        GarageGroup: group.$(BASE_ID)
+        CFBundleDisplayName: Garage
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    dependencies:
+      - target: ServiceWidget
+        embed: true
+  ServiceWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget/Service.swift, Shared/Snapshot.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_ID).ServiceWidget
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Garage Service
+        GarageGroup: group.$(BASE_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
